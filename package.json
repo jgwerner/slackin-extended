@@ -47,23 +47,23 @@
     "stylelint": "^13.7.2",
     "stylelint-config-twbs-bootstrap": "^2.1.0",
     "supertest": "^5.0.0",
-    "xo": "^0.34.1"
+    "xo": "^0.35.0"
   },
   "engines": {
     "node": "10.x"
   },
   "scripts": {
-    "dev": "nodemon --watch assets/ --watch lib/ --watch scss/ --ext js,scss,svg --exec \"npm-run-all build start\"",
+    "dev": "node init && nodemon --watch assets/ --watch lib/ --watch scss/ --ext js,scss,svg --exec \"npm-run-all build start\"",
     "lint": "npm-run-all --parallel --continue-on-error lint:*",
     "lint:css": "stylelint \"{assets,scss}/*.{css,scss}\"",
     "lint:js": "xo",
     "mocha": "mocha --require ./test/setup --exit",
     "test": "npm-run-all build lint mocha",
-    "build": "npm-run-all build:*",
-    "build:sass": "sass --style compressed --no-source-map --no-error-css scss/:assets/",
-    "build:prefix": "postcss --use autoprefixer --no-map --replace \"assets/*.css\" \"!assets/iframe-button.css\"",
+    "build": "node init && npm-run-all build:*",
+    "build:sass": "node init && sass --style compressed --no-source-map --no-error-css scss/:assets/",
+    "build:prefix": "node init && postcss --use autoprefixer --no-map --replace \"assets/*.css\" \"!assets/iframe-button.css\"",
     "now-build": "npm run build && cp node_modules/superagent/superagent.js assets",
-    "start": "cross-env-shell node ./bin/slackin.js $SLACK_SUBDOMAIN $SLACK_API_TOKEN --coc \\\"$SLACKIN_COC\\\" --channels \\\"$SLACKIN_CHANNELS\\\"",
+    "start": "node init && cross-env-shell node ./bin/slackin.js $SLACK_SUBDOMAIN $SLACK_API_TOKEN --coc \\\"$SLACKIN_COC\\\" --channels \\\"$SLACKIN_CHANNELS\\\"",
     "prepublishOnly": "npm run build"
   },
   "xo": {
