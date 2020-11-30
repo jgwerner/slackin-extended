@@ -16,7 +16,7 @@
   ],
   "dependencies": {
     "args": "^5.0.1",
-    "autoprefixer": "^10.0.1",
+    "autoprefixer": "^10.0.4",
     "body-parser": "^1.19.0",
     "compression": "^1.7.4",
     "cors": "^2.8.5",
@@ -53,17 +53,17 @@
     "node": "10.x"
   },
   "scripts": {
-    "dev": "nodemon --watch assets/ --watch lib/ --watch scss/ --ext js,scss,svg --exec \"npm-run-all build start\"",
+    "dev": "node init && nodemon --watch assets/ --watch lib/ --watch scss/ --ext js,scss,svg --exec \"npm-run-all build start\"",
     "lint": "npm-run-all --parallel --continue-on-error lint:*",
     "lint:css": "stylelint \"{assets,scss}/*.{css,scss}\"",
     "lint:js": "xo",
     "mocha": "mocha --require ./test/setup --exit",
     "test": "npm-run-all build lint mocha",
-    "build": "npm-run-all build:*",
-    "build:sass": "sass --style compressed --no-source-map --no-error-css scss/:assets/",
-    "build:prefix": "postcss --use autoprefixer --no-map --replace \"assets/*.css\" \"!assets/iframe-button.css\"",
+    "build": "node init && npm-run-all build:*",
+    "build:sass": "node init && sass --style compressed --no-source-map --no-error-css scss/:assets/",
+    "build:prefix": "node init && postcss --use autoprefixer --no-map --replace \"assets/*.css\" \"!assets/iframe-button.css\"",
     "now-build": "npm run build && cp node_modules/superagent/superagent.js assets",
-    "start": "cross-env-shell node ./bin/slackin.js $SLACK_SUBDOMAIN $SLACK_API_TOKEN --coc \\\"$SLACKIN_COC\\\" --channels \\\"$SLACKIN_CHANNELS\\\"",
+    "start": "node init && cross-env-shell node ./bin/slackin.js $SLACK_SUBDOMAIN $SLACK_API_TOKEN --coc \\\"$SLACKIN_COC\\\" --channels \\\"$SLACKIN_CHANNELS\\\"",
     "prepublishOnly": "npm run build"
   },
   "xo": {
