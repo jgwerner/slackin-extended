@@ -9,8 +9,7 @@ node_modules
 # logs
 npm-debug.log
 
-/.env
 
 # IDE
 .idea
-.vscode
+config.bat
